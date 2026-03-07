@@ -56,19 +56,18 @@ feetBtn.addEventListener('click', function () {
 
 
 form.addEventListener('submit', function (e) {
-    e.preventDefault()
+    e.preventDefault();
 
     var name = userName.value;
-    var h = height.value;
-    var w = weight.value;
+    var h = parseFloat(height.value);
+    var w = parseFloat(weight.value);
 
     if (h <= 0 || w <= 0) {
-        alert("Invalid input")
+        alert("Invalid input");
         return;
     }
 
     var bmi;
-
     if (isMetric) {
         var hMeter = h / 100;
         bmi = w / (hMeter * hMeter);
@@ -76,41 +75,39 @@ form.addEventListener('submit', function (e) {
         bmi = (w / (h * h)) * 703;
     }
 
-    // Result condition
+    var finalBmi = bmi.toFixed(1);
+
     if (bmi < 18.5) {
-        result.style.backgroundColor = "#93B4D7"
-        result.textContent = "Underweight | BMI: " + bmi.toFixed(1)
+        result.style.backgroundColor = "#1c3f64"; // Blue
+        result.textContent = "Underweight | BMI: " + finalBmi;
     }
-    else if (bmi < 25) {
-        result.style.backgroundColor = "#8FC69F"
-        result.textContent = "Normal | BMI: " + bmi.toFixed(1)
+    else if (bmi >= 18.5 && bmi < 24.9) {
+        result.style.backgroundColor = "#8FC69F"; // Green
+        result.textContent = "Normal | BMI: " + finalBmi;
     }
-    else if (bmi < 30) {
-        result.style.backgroundColor = "#E4985E"
-        result.textContent = "Overweight | BMI: " + bmi.toFixed(1)
+    else if (bmi >= 25 && bmi < 29.9) {
+        result.style.backgroundColor = "#E4985E"; // Orange
+        result.textContent = "Overweight | BMI: " + finalBmi;
     }
-    else {
-        
-        result.textContent = "Obese | BMI: " + bmi.toFixed(1)
+    else  {
+        result.style.backgroundColor = "#900f0f"; // Red
+        result.textContent = "Obese | BMI: " + finalBmi;
     }
 
-    // Save to local storage
     var userData = {
         name: name,
-        height: h,
-        weight: w,
-        bmi: bmi.toFixed(1)
-    }
+        bmi: finalBmi
+    };
 
     var users = JSON.parse(localStorage.getItem("bmiUsers")) || [];
     users.push(userData);
     localStorage.setItem("bmiUsers", JSON.stringify(users));
 
-    // form.reset()
-})
+    form.reset();
+});
 
 
-clrStorageBtn.addEventListener('click',function(){
+clrStorageBtn.addEventListener('click', function () {
     localStorage.clear();
 })
 
